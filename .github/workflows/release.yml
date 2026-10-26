@@ -1,0 +1,55 @@
+# Kept for a GitHub mirror of this repository. GitLab releases are published with tools/release_gitlab.sh.
+#
+# DISABLED: tag pushes do not trigger this workflow. It only runs when started by hand
+# (Actions > Release scenario package > Run workflow, choosing a vYYYY.MM[.N] tag as the ref).
+# To enable automatic releases on a GitHub mirror, uncomment the "push" trigger below.
+name: Release scenario package
+
+on:
+  workflow_dispatch:
+  # push:
+  #   tags:
+  #     # vYYYY.MM or vYYYY.MM.N; tools/validate_package.py enforces the exact format.
+  #     - "v[0-9][0-9][0-9][0-9].[0-9][0-9]"
+  #     - "v[0-9][0-9][0-9][0-9].[0-9][0-9].[0-9]*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    # Manual runs must target a release tag, not a branch.
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    env:
+      RELEASE_TAG: ${{ github.ref_name }}
+    steps:
+      - name: Check out release tag
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install manifest dependency
+        run: python -m pip install --disable-pip-version-check PyYAML
+
+      # The manifest names the canonical GitLab repository, so the repository check
+      # is skipped here.
+      - name: Validate release metadata and package contents
+        run: python tools/validate_package.py --tag "$RELEASE_TAG"
+
+      - name: Build release archive
+        run: tools/build_package.sh "${RELEASE_TAG#v}"
+
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="${RELEASE_TAG#v}"
+          package="sas-validation-scenarios-solutions-${version}"
+          gh release create "$RELEASE_TAG" \
+            "${package}.tar.gz" "${package}.tar.gz.sha256" \
+            --title "Scenario package ${version}" \
+            --generate-notes

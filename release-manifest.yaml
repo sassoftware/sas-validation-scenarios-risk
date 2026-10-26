@@ -1,0 +1,9 @@
+schema-version: "1"
+name: solutions-scenarios
+version: "2026.08"
+viya-cadence: "2026.08"
+repository: aat/sas-validation-scenarios-solutions
+
+scenarios:
+  - id: logon-smoke
+    path: scenarios/logon-smoke
