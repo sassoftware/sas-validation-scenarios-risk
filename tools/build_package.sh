@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
 # Build the release archive and checksum for a version:
 #   tools/build_package.sh <version> [output-dir]
-# Produces sas-validation-scenarios-solutions-<version>.tar.gz and .sha256.
+# Produces sas-validation-scenarios-risk-<version>.tar.gz and .sha256.
 # Needs GNU tar for reproducible archives ("gtar" on macOS: brew install gnu-tar).
 set -euo pipefail
 
 version="${1:?usage: $0 <version> [output-dir]}"
 out_dir="$(cd "${2:-.}" && pwd)"
 repo_root="$(cd "$(dirname "$0")/.." && pwd)"
-package="sas-validation-scenarios-solutions-${version}"
+package="sas-validation-scenarios-risk-${version}"
 
 tar_bin=tar
 if command -v gtar >/dev/null 2>&1; then tar_bin=gtar; fi

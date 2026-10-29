@@ -1,0 +1,16 @@
+# Code owners for the risk scenarios plugin (GitLab CODEOWNERS syntax).
+# Replace the placeholder owners (@aat/...) with the real GitLab users or groups.
+# The last matching pattern wins, so application entries override the default.
+
+# Default: plugin-wide files, tools, shared libraries and the plugin smoke test
+*                                         @aat/validation-scenarios-maintainers
+
+# risk-solution-1
+/scenarios/risk-solution-1/               @aat/risk-solution-1-owners
+/resources/risk-solution-1/               @aat/risk-solution-1-owners
+/workload-definitions/risk-solution-1-*   @aat/risk-solution-1-owners
+
+# risk-solution-2
+/scenarios/risk-solution-2/               @aat/risk-solution-2-owners
+/resources/risk-solution-2/               @aat/risk-solution-2-owners
+/workload-definitions/risk-solution-2-*   @aat/risk-solution-2-owners

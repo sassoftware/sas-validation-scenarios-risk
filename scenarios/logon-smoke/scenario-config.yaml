@@ -9,7 +9,7 @@ scenario-config:
   required-resources: []
 
   name: logon-smoke
-  description: Smoke test for the solutions plugin - logs on to and off from SASLogon
+  description: Smoke test for the risk plugin - logs on to and off from SASLogon
   dependencies:
     # List of resources the needed as part of the config map generation.
     # The type can be one of the following:

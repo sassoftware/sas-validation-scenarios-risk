@@ -1,8 +1,8 @@
 schema-version: "1"
-name: solutions-scenarios
+name: risk-scenarios
 version: "2026.08"
 viya-cadence: "2026.08"
-repository: aat/sas-validation-scenarios-solutions
+repository: aat/sas-validation-scenarios-risk
 
 scenarios:
   - id: logon-smoke

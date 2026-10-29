@@ -1,6 +1,6 @@
 # logon-smoke
 
-Smoke test for the solutions plugin. `tests/logonoff.py` opens `/SASLogon`, signs in with a user from the
+Smoke test for the risk plugin. `tests/logonoff.py` opens `/SASLogon`, signs in with a user from the
 configured user list, waits 5 seconds so the logs are written, and signs out.
 
 Use it to check that the plugin installs, its config map generates (including the plugin-common

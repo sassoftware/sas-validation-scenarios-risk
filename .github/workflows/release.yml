@@ -48,7 +48,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           version="${RELEASE_TAG#v}"
-          package="sas-validation-scenarios-solutions-${version}"
+          package="sas-validation-scenarios-risk-${version}"
           gh release create "$RELEASE_TAG" \
             "${package}.tar.gz" "${package}.tar.gz.sha256" \
             --title "Scenario package ${version}" \

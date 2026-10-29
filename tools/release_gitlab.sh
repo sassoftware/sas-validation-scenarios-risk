@@ -8,7 +8,7 @@
 # Pre-release builds add a ".dev" or ".devM" suffix, e.g. 2026.09.dev or 2026.09.dev2 (tag v2026.09.dev).
 # The manifest version must match, e.g. version: "2026.09.dev".
 #
-# Validates the package, builds sas-validation-scenarios-solutions-<version>.tar.gz and .sha256,
+# Validates the package, builds sas-validation-scenarios-risk-<version>.tar.gz and .sha256,
 # then runs `glab release create`. That command creates tag v<version> on the pushed HEAD commit, uploads both files
 # to the project's Generic Package Registry and links them from the release. The release notes
 # are the "## [<version>]" section of CHANGELOG.md.
@@ -55,7 +55,7 @@ version="${version#v}"
 host="${GITLAB_HOST:-gitlab.sas.com}"
 repo_root="$(cd "$(dirname "$0")/.." && pwd)"
 tag="v${version}"
-package="sas-validation-scenarios-solutions-${version}"
+package="sas-validation-scenarios-risk-${version}"
 cd "$repo_root"
 
 problems=0
@@ -133,13 +133,13 @@ package_ids=()
 if $replace; then
   echo "==> Looking up Generic Package Registry files for ${tag}"
   if packages_json="$(glab api --hostname "$host" \
-      "projects/${project_path}/packages?package_type=generic&package_name=sas-validation-scenarios-solutions&package_version=${tag}")"; then
+      "projects/${project_path}/packages?package_type=generic&package_name=sas-validation-scenarios-risk&package_version=${tag}")"; then
     while IFS= read -r id; do
       [[ -n "$id" ]] && package_ids+=("$id")
     done < <(python3 -c '
 import json, sys
 for p in json.load(sys.stdin):
-    if p.get("name") == "sas-validation-scenarios-solutions" and p.get("version") == sys.argv[1]:
+    if p.get("name") == "sas-validation-scenarios-risk" and p.get("version") == sys.argv[1]:
         print(p["id"])
 ' "$tag" <<<"$packages_json")
   else
@@ -183,7 +183,7 @@ release_cmd=(
   --tag-message "Scenario package ${version}"
   --notes-file "$notes_file"
   --use-package-registry
-  --package-name sas-validation-scenarios-solutions
+  --package-name sas-validation-scenarios-risk
   --no-update
 )
 
@@ -191,7 +191,7 @@ replace_summary=()
 $release_exists && replace_summary+=("release ${tag}")
 $delete_remote_tag && replace_summary+=("tag ${tag} on origin (at ${remote_tag_sha:0:12})")
 for id in ${package_ids[@]+"${package_ids[@]}"}; do
-  replace_summary+=("package registry entry ${id} (sas-validation-scenarios-solutions ${tag})")
+  replace_summary+=("package registry entry ${id} (sas-validation-scenarios-risk ${tag})")
 done
 $delete_local_tag && replace_summary+=("local tag ${tag}")
 

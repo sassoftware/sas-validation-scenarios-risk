@@ -6,6 +6,10 @@ workload definitions and required resources. It also warns about scenario direct
 and test files that exist on disk but are not registered in the manifest, which is
 how newly added content that has not been registered yet gets noticed.
 
+Layout rules for application groups: a scenario under scenarios/<app>/ must have an id starting with
+"<app>-", every application folder needs a README.md, workload names must be unique across
+workload-definitions/, and that folder must stay flat (the framework ignores subfolders).
+
 Usage:
   tools/validate_package.py [--root DIR] [--tag vYYYY.MM[.N][.devM]] [--expected-repository GROUP/NAME]
                             [--strict]
@@ -23,6 +27,7 @@ import difflib
 import re
 import sys
 from pathlib import Path
+from typing import Optional
 
 import yaml
 
@@ -46,6 +51,68 @@ def missing_path_error(scenario_id: str, kind: str, shown: str, target: Path, ke
     else:
         lines.append(f"    directory {parent.relative_to(root) if parent.is_relative_to(root) else parent} does not exist")
     return "\n".join(lines)
+
+
+SHARED_SCENARIO_DIRS = {"common"}
+
+
+def is_application_dir(path: Path) -> bool:
+    """A folder directly under scenarios/ that groups one application's scenarios.
+
+    Folders holding a scenario-config.yaml themselves are plugin-level scenarios (e.g. logon-smoke),
+    and scenarios/common holds plugin-common libraries.
+    """
+    return (path.is_dir() and not path.name.startswith(".") and path.name not in SHARED_SCENARIO_DIRS
+            and not (path / "scenario-config.yaml").is_file())
+
+
+def application_of(root: Path, scenario_root: Path) -> Optional[str]:
+    """Application name for a scenario under scenarios/<app>/..., or None for plugin-level scenarios."""
+    try:
+        parts = scenario_root.resolve().relative_to((root / "scenarios").resolve()).parts
+    except ValueError:
+        return None
+    if len(parts) < 2:
+        return None
+    return parts[0] if is_application_dir(root / "scenarios" / parts[0]) else None
+
+
+def check_workload_definitions(root: Path, errors: list[str], warnings: list[str]) -> None:
+    """The framework reads workload-definitions/ flat, and workload names must be unique in the plugin."""
+    definitions_dir = root / "workload-definitions"
+    if not definitions_dir.is_dir():
+        return
+    seen: dict[str, Path] = {}
+    for item in sorted(definitions_dir.iterdir()):
+        rel = item.relative_to(root)
+        if item.name.startswith(".") or item.name == "README.md":
+            continue
+        if item.is_dir():
+            warnings.append(f"{rel} is a folder; the framework only reads workload definitions directly "
+                            "in workload-definitions/")
+            continue
+        if item.suffix not in {".yaml", ".yml"}:
+            warnings.append(f"{rel} is not a .yaml/.yml file and is ignored by the framework")
+            continue
+        try:
+            data = yaml.safe_load(item.read_text(encoding="utf-8"))
+        except yaml.YAMLError as error:
+            errors.append(f"{rel} is not valid YAML: {error}")
+            continue
+        root_key = data.get("workload-definitions") if isinstance(data, dict) else None
+        specs = root_key.get("workload-definition-specs") if isinstance(root_key, dict) else None
+        if not isinstance(specs, list):
+            errors.append(f"{rel} has no 'workload-definitions.workload-definition-specs' list")
+            continue
+        for spec in specs:
+            name = spec.get("name") if isinstance(spec, dict) else None
+            if not isinstance(name, str) or not name:
+                errors.append(f"{rel} has a workload definition spec without a name")
+                continue
+            if name in seen:
+                errors.append(f"Duplicate workload name '{name}' in {rel} and {seen[name].relative_to(root)}")
+            else:
+                seen[name] = item
 
 
 def main() -> int:
@@ -116,6 +183,10 @@ def main() -> int:
 
         scenario_root = root / scenario_path
         registered_paths.add(scenario_root.resolve())
+        app = application_of(root, scenario_root)
+        if app and not scenario_id.startswith(f"{app}-"):
+            errors.append(f"Scenario '{scenario_id}' is in application folder scenarios/{app} "
+                          f"and its id must start with '{app}-'")
         config_path = scenario_root / "scenario-config.yaml"
         if not config_path.is_file():
             errors.append(f"Scenario '{scenario_id}' is missing {scenario_path}/scenario-config.yaml")
@@ -162,6 +233,14 @@ def main() -> int:
     for config_path in sorted((root / "scenarios").rglob("scenario-config.yaml")):
         if config_path.parent.resolve() not in registered_paths:
             warnings.append(f"{config_path.parent.relative_to(root)} is not registered in release-manifest.yaml")
+
+    scenarios_dir = root / "scenarios"
+    if scenarios_dir.is_dir():
+        for child in sorted(scenarios_dir.iterdir()):
+            if is_application_dir(child) and not (child / "README.md").is_file():
+                warnings.append(f"Application folder {child.relative_to(root)} has no README.md")
+
+    check_workload_definitions(root, errors, warnings)
 
     for warning in warnings:
         print(f"WARNING: {warning}")

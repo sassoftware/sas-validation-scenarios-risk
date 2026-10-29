@@ -1,7 +1,7 @@
 workload-definitions:
   workload-definition-specs:
     - name: logon-smoke
-      description: Solutions plugin smoke test (SASLogon logon/logoff)
+      description: Risk plugin smoke test (SASLogon logon/logoff)
       custom-resource-spec:
         namespace: testing
         config-map-name: logon-smoke-map
