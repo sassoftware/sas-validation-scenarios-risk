@@ -1,14 +1,14 @@
 scenario-config:
-  id: logon-smoke
-  display-name: Logon Smoke Test
+  id: acl-allowance-for-credit-loss
+  display-name: 
   runtime: locust
   entrypoints:
-    - tests/logonoff.py
+    - tests/acl_logonoff.py
   workload-definitions:
-    - workload-definitions/logon-smoke-wrkld-def.yaml
+    - workload-definitions/acl-allowance-for-credit-loss-wrkld-def.yaml
   required-resources: []
 
-  name: logon-smoke
+  name: acl-logonoff
   description: Smoke test for the risk plugin - logs on to and off from SASLogon
   dependencies:
     # List of resources the needed as part of the config map generation.
@@ -24,12 +24,13 @@ scenario-config:
     - type: common
       path: framework/execution/common
       file: events.py
-    - type: plugin-common
-      path: scenarios/common
-      file: auth.py
     - type: common
       path: framework/execution/common
       file: exception.py
     - type: common
       path: framework/execution/common
       file: scenario_utils.py
+    - type: plugin-common
+      path: scenarios/acl-allowance-for-credit-loss/common
+      file: auth.py
+    

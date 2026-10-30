@@ -1,0 +1,18 @@
+workload-definitions:
+  workload-definition-specs:
+    - name: acl-logonoff-smoke
+      description: ACL Risk plugin smoke test (SASLogon logon/logoff)
+      custom-resource-spec:
+        namespace: testing
+        config-map-name: acl-logonoff-smoke-map
+        k8s-operator: locust-k8s-operator.yaml
+        workloads:
+          - name: acl-logonoff
+            scenario-config: acl-allowance-for-credit-loss/scenario-config.yaml
+            path: acl-allowance-for-credit-loss/tests
+            task: acl_logonoff.py
+            csv: stats.csv
+            users: 1
+            spawn-rate: 3
+            iterations: 1
+            worker-replicas: 1
