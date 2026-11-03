@@ -5,7 +5,7 @@ scenario-config:
   entrypoints:
     - tests/acl_logonoff.py
   workload-definitions:
-    - workload-definitions/acl-allowance-for-credit-loss-wkld-def.yaml
+    - workload-definitions/acl-allowance-for-credit-loss-wrkld-def.yaml
   required-resources: []
 
   name: acl-logonoff
@@ -31,6 +31,6 @@ scenario-config:
       path: framework/execution/common
       file: scenario_utils.py
     - type: plugin-common
-      path: scenarios/ACL-allowance-for-credit-loss/common
+      path: scenarios/acl-allowance-for-credit-loss/common
       file: auth.py
     

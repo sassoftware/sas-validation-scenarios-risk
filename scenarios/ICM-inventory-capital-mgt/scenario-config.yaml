@@ -1,14 +1,14 @@
 scenario-config:
-  id: acl-allowance-for-credit-loss
+  id: icm-inventory-capital-mgt
   display-name: 
   runtime: locust
   entrypoints:
-    - tests/acl_logonoff.py
+    - tests/icm_logonoff.py
   workload-definitions:
-    - workload-definitions/acl-allowance-for-credit-loss-wkld-def.yaml
+    - workload-definitions/icm-inventory-capital-mgt-wrkld-def.yaml
   required-resources: []
 
-  name: acl-logonoff
+  name: icm-logonoff
   description: Smoke test for the risk plugin - logs on to and off from SASLogon
   dependencies:
     # List of resources the needed as part of the config map generation.
@@ -31,6 +31,6 @@ scenario-config:
       path: framework/execution/common
       file: scenario_utils.py
     - type: plugin-common
-      path: scenarios/ACL-allowance-for-credit-loss/common
+      path: scenarios/icm-inventory-capital-mgt/common
       file: auth.py
     
