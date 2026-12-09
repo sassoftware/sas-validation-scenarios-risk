@@ -39,9 +39,9 @@ top-level folders.
 
 ## Applications
 
-| Application | Scenarios |
-|---|---|---|---|
-| [ACL-Allowance for Credit Loss](scenarios/acl-allowance-for-credit-poss/README.md) | 
+| Application | Description |
+|---|---|
+| [ACL: Allowance for Credit Loss](scenarios/ACL-allowance-for-credit-loss/README.md) | [README.md](./scenarios/ACL-allowance-for-credit-loss/README.md)
 
 ## Adding an application
 
