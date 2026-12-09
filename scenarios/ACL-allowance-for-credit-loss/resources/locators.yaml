@@ -1,0 +1,78 @@
+# Search Page Locators
+CYCLES_BUTTON: cycles
+SEARCH_INPUT: search-input-searchInput-input
+SEARCH_BUTTON: "[data-testid='search-input-searchButton']"
+FILTER_BUTTON: filter-btn
+DELETE_BUTTON: delete-btn
+OK_BUTTON: confirm-dialog-firstButton
+CANCEL_BUTTON: confirm-dialog-dismissButton
+
+# Cycle Page Locators
+CREATE_OBJECT_BTN: create-object-btn
+CLASSIFICATION_ADD_BTN: button.s-classification-add
+SAVE_DRAFT_BTN: button-save_draft
+
+CAL_WRAPPER: primereactCalenderWrapper
+CAL_YEAR_BTN: button.p-datepicker-year
+CAL_PREV_BTN: button.p-datepicker-prev
+CAL_NEXT_BTN: button.p-datepicker-next
+CAL_YEAR_CELL: .p-yearpicker-year
+CAL_MONTH_CELL: .p-monthpicker-month
+
+START_WORKFLOW_BTN: button-start_workflow
+
+DP_SEARCH_INPUT: CustomItems-dualSelector-sourceLayout-search-searchInput-input
+DP_SOURCE_ROW0_COL0: CustomItems-dualSelector-sourceLayout-sourceTable-gridcell-row0-col0
+
+WF_TEMPLATE_CONTAINER: "#workflowTemplate"
+SELECT_OBJECT_BTN: "button[title='Select object']"
+SEARCH_INPUT_LABEL: search-input
+
+CONFIG_SET_CONTAINER: "#linkedConfigurationSets"
+ADV_SETTINGS_BTN: Advanced Settings
+CODELIB_CONTAINER: "#CodeLibrary"
+
+# DQ Spreadsheet Locators
+ADD_DQ_SPREADSHEET_BTN: addItem_DQSpreadsheet
+
+# CRA Locators
+CRA_LOG_LEVEL: "#logLevel.p-dropdown"
+CRA_EXEC_TABLE_CELL: '[id^="cell-portfolio"]'
+
+CRA_CURVE_ACCORDION: multimodel-AccordionEBPWithObjectSelector
+CRA_CURVES_SELECTOR: curves-selector
+CRA_ADD_ITEM_CURVES: addItem_curves
+
+CRA_IND_ADJS_TABLE: "[data-testid$='IndvAdjs']"
+
+# Report Locators
+REP_FRHTM_CONTAINER: '//div[@data-testid="FRHTM"]/ancestor::div[2]'
+REP_ATTACHMENT_DOWNLOAD: '#attachmentDownload'
+
+# Dialog Locators
+DIALOG_DEL_BTN: 'button:has-text("Delete")'
+DIALOG_PANEL: 'confirm-dialog-dialog'
+
+# Locators for specific versions
+versions:
+
+  ">=202505":
+    # override
+    SEARCH_BUTTON: "[data-testid='search-btn']"
+    CLASSIFICATION_ADD_BTN: "[data-testid='classification-add']"
+    REP_ATTACHMENT_DOWNLOAD: "[data-testid='button-attachmentDownload']"
+    REP_FRHTM_CONTAINER: '//div[@data-testid="FRHTM"]/ancestor::div[1]'
+    CRA_IND_ADJS_TABLE: "[data-testid='IndvAdjs-selector']"
+
+  ">=202512":
+    # override
+    SEARCH_BUTTON: "role=button[name='Start search']"
+    CAL_WRAPPER: calendar_baseDt-input-input
+    CAL_YEAR_BTN: calendarHeaderYearInput-input
+    CAL_PREV_BTN: calendarHeaderPreviousButton
+    CAL_NEXT_BTN: calendarHeaderNextButton
+    CAL_YEAR_CELL: calendarHeaderYearInput-input
+    CAL_MONTH_CELL: calendarHeaderMonthSelect-value
+    ADD_DQ_SPREADSHEET_BTN: objectSelectorInput-button
+    CRA_CURVE_ACCORDION: multimodel-AccordionEBPWithObjectSelector-WindowShade-section-0-header
+    CRA_ADD_ITEM_CURVES: objectSelectorInput-button
