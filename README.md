@@ -1,14 +1,14 @@
 # sas-validation-scenarios-risk
 
-This is the **risk** package for the SAS Validation scenarios: validation scenarios for the SAS Viya risk
-applications.
+This is the **risk** package for the SAS Validation scenarios (validation scenarios for the SAS Viya risk
+applications).
 
 > [!NOTE]
-> This branch of the project targets **2026.08 SAS Viya 4 deployments.**
+> This branch of the project targets **2026.09 SAS Viya 4 Risk deployments.**
 
-The [sas-validation-scenarios](https://gitlab.sas.com/aat/sas-validation-scenarios) execution framework consumes
+The [sas-validation-scenarios](https://github.com/sas-validation-scenarios) execution framework consumes
 this package as a **plugin**. It works the same way as the
-[sas-validation-scenarios-platform](https://gitlab.sas.com/aat/sas-validation-scenarios-platform) plugin, for a
+[sas-validation-scenarios-platform](https://github.com/sas-validation-scenarios-platform) plugin, for a
 different application group.
 
 This repository holds **scenario content only**: tests, workload definitions and the resources those tests use.
