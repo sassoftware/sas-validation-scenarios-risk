@@ -1,40 +1,35 @@
 # sas-validation-scenarios-risk
 
-This is the **risk** package for the SAS Validation scenarios (validation scenarios for the SAS Viya risk
-applications).
-
-> [!NOTE]
-> This branch of the project targets **2026.09 SAS Viya 4 Risk deployments.**
+This is the **risk** package plugin for the SAS Validation scenarios. This package contains scenarios that tests SAS Viya 4 Risk applications. 
 
 The [sas-validation-scenarios](https://github.com/sas-validation-scenarios) execution framework consumes
 this package as a **plugin**. It works the same way as the
 [sas-validation-scenarios-platform](https://github.com/sas-validation-scenarios-platform) plugin, for a
 different application group.
 
-This repository holds **scenario content only**: tests, workload definitions and the resources those tests use.
+This repository holds **scenario content only** which are: tests, workload definitions and the resources those tests use.
 The execution framework, generators and `sas-validation` CLI stay in the framework repository. The framework and
-the plugins are released independently. This repository publishes one versioned scenario package that covers every
-risk application. You install and run it with the `sas-validation` CLI.
+the plugins are released independently. This repository publishes one versioned scenario package that covers all the available
+risk applications in thsi repository. You install and run it with the `sas-validation` CLI.
 
 ## Package layout
 
 Plugin name: `risk-scenarios`
 
-The repository root is the plugin root. Each risk application has its own folder inside `scenarios/` and
-`resources/`, and its workload definitions are prefixed with the application name:
+The repository root is the plugin root. Each risk application has its own folder inside `scenarios/`, and its workload definitions are prefixed with the application name:
 
 ```
 release-manifest.yaml              # package identity + list of included scenarios
 CODEOWNERS                         # per-application ownership
 scenarios/
   common/                          # plugin-common libraries shared by every application
-  logon-smoke/                     # plugin-level smoke test
-  <application>/                   # one folder per risk application
+  <risk-application>/                   # one folder per risk application
+    common/                        # application specific libraries shared by tests
+    resources/                     # resources shared by all tests
     README.md                      # application overview and scenario table
-    <scenario>/                    # README.md, scenario-config.yaml, tests/
+    scenario-config.yaml           # 
+    tests/                         # README.md, scenario-config.yaml, tests/
 workload-definitions/              # flat: <scenario-id>-wrkld-def.yaml
-resources/
-  <application>/                   # data/, sas_program/, content/ provisioned into SAS Viya
 tools/                             # validation, packaging and release scripts (not packaged)
 ```
 
@@ -44,29 +39,13 @@ top-level folders.
 
 ## Applications
 
-| Application | Scenarios | Resources | Description |
+| Application | Scenarios |
 |---|---|---|---|
-| [risk-solution-1](scenarios/risk-solution-1/README.md) | `scenarios/risk-solution-1/` | `resources/risk-solution-1/` | _placeholder_ |
-| [risk-solution-2](scenarios/risk-solution-2/README.md) | `scenarios/risk-solution-2/` | `resources/risk-solution-2/` | _placeholder_ |
-
-## Included scenarios
-
-| ID | Application | Path | Entrypoints | Workload definition |
-|---|---|---|---|---|
-| `logon-smoke` | _plugin_ | `scenarios/logon-smoke` | 1 | `logon-smoke-wrkld-def.yaml` |
-
-### logon-smoke
-
-Smoke test for the plugin. No resource setup needed.
-
-| Test case | Description | CAS data | SAS Content | Approx. runtime |
-|---|---|---|---|---|
-| **logonoff.py** | Signs in to and out of SASLogon | None | None | 6 sec |
+| [ACL-Allowance for Credit Loss](scenarios/acl-allowance-for-credit-poss/README.md) | 
 
 ## Adding an application
 
 1. Create `scenarios/<application>/README.md` (copy `scenarios/risk-solution-1/README.md`).
-2. Create `resources/<application>/` with `data/`, `sas_program/` and `content/` as needed.
 3. Add the application to `CODEOWNERS` (its `scenarios/`, `resources/` and `workload-definitions/<application>-*`
    paths) and to the [Applications](#applications) table above.
 
@@ -128,17 +107,6 @@ application.
    application's README, and add an entry under `## [Unreleased]` in `CHANGELOG.md`.
 
 5. Run `python3 tools/validate_package.py`.
-
-### Where resources belong
-
-| Location | Consumed by | Purpose |
-|---|---|---|
-| `resources/<application>/` at the package root | resource setup / data transfer | content provisioned into SAS Viya (`data/`, `sas_program/`, `content/`) |
-| `resources/` inside a scenario | `type: resource` dependencies | files mounted into the test pod |
-
-A `type: resource` dependency resolves relative to the **scenario** directory, and generation fails if the file
-is missing there. Content the tests expect in SAS Content goes under **SAS Content > Public >
-sas-validation-scenarios**.
 
 
 ## Validating changes
