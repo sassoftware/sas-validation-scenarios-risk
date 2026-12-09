@@ -37,11 +37,11 @@ The framework requires `scenarios/`, `workload-definitions/` and `resources/` at
 `workload-definitions/` flat. That's why applications are folders inside these directories rather than
 top-level folders.
 
-## Applications
+## SAS Viya 4 Risk Applications
 
-| Application | Description |
-|---|---|
-| [ACL: Allowance for Credit Loss](scenarios/ACL-allowance-for-credit-loss/README.md) | [README.md](./scenarios/ACL-allowance-for-credit-loss/README.md)
+| Application | Description | Last Validated |
+|---|---|---|
+| [ACL: Allowance for Credit Loss](scenarios/ACL-allowance-for-credit-loss/README.md) | [README.md](./scenarios/ACL-allowance-for-credit-loss/README.md) | **2026.09** |
 
 ## Adding an application
 
