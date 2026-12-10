@@ -1,20 +1,17 @@
 # sas-validation-scenarios-risk
 
-This is the **risk** package for the SAS Validation scenarios: validation scenarios for the SAS Viya risk
-applications.
+This is the **risk** package plugin for the SAS Validation scenarios. This package contains scenarios that test SAS Viya 4
+risk applications.
 
-> [!NOTE]
-> This branch of the project targets **2026.08 SAS Viya 4 deployments.**
-
-The [sas-validation-scenarios](https://gitlab.sas.com/aat/sas-validation-scenarios) execution framework consumes
+The [sas-validation-scenarios](https://github.com/sas-validation-scenarios) execution framework consumes
 this package as a **plugin**. It works the same way as the
-[sas-validation-scenarios-platform](https://gitlab.sas.com/aat/sas-validation-scenarios-platform) plugin, for a
+[sas-validation-scenarios-platform](https://github.com/sas-validation-scenarios-platform) plugin, for a
 different application group.
 
 This repository holds **scenario content only**: tests, workload definitions and the resources those tests use.
 The execution framework, generators and `sas-validation` CLI stay in the framework repository. The framework and
 the plugins are released independently. This repository publishes one versioned scenario package that covers every
-risk application. You install and run it with the `sas-validation` CLI.
+risk application in this repository. You install and run it with the `sas-validation` CLI.
 
 ## Package layout
 
@@ -28,13 +25,13 @@ release-manifest.yaml              # package identity + list of included scenari
 CODEOWNERS                         # per-application ownership
 scenarios/
   common/                          # plugin-common libraries shared by every application
-  logon-smoke/                     # plugin-level smoke test
-  <application>/                   # one folder per risk application
+  <risk-application>/              # one folder per risk application
+    common/                        # application specific libraries shared by tests
+    resources/                     # resources shared by all tests
     README.md                      # application overview and scenario table
-    <scenario>/                    # README.md, scenario-config.yaml, tests/
+    scenario-config.yaml           # 
+    tests/                         # README.md, scenario-config.yaml, tests/
 workload-definitions/              # flat: <scenario-id>-wrkld-def.yaml
-resources/
-  <application>/                   # data/, sas_program/, content/ provisioned into SAS Viya
 tools/                             # validation, packaging and release scripts (not packaged)
 ```
 
@@ -42,54 +39,41 @@ The framework requires `scenarios/`, `workload-definitions/` and `resources/` at
 `workload-definitions/` flat. That's why applications are folders inside these directories rather than
 top-level folders.
 
-## Applications
+## SAS Viya 4 Risk Applications
 
-| Application | Scenarios | Resources | Description |
-|---|---|---|---|
-| [risk-solution-1](scenarios/risk-solution-1/README.md) | `scenarios/risk-solution-1/` | `resources/risk-solution-1/` | _placeholder_ |
-| [risk-solution-2](scenarios/risk-solution-2/README.md) | `scenarios/risk-solution-2/` | `resources/risk-solution-2/` | _placeholder_ |
-
-## Included scenarios
-
-| ID | Application | Path | Entrypoints | Workload definition |
-|---|---|---|---|---|
-| `logon-smoke` | _plugin_ | `scenarios/logon-smoke` | 1 | `logon-smoke-wrkld-def.yaml` |
-
-### logon-smoke
-
-Smoke test for the plugin. No resource setup needed.
-
-| Test case | Description | CAS data | SAS Content | Approx. runtime |
-|---|---|---|---|---|
-| **logonoff.py** | Signs in to and out of SASLogon | None | None | 6 sec |
+| Application | Description | Last Validated |
+|---|---|---|
+| [ACL: Allowance for Credit Loss](scenarios/ACL-allowance-for-credit-loss/README.md) | UI validation of the ACL cycle workflow: smoke, end-to-end and individual steps | **2026.09** |
 
 ## Adding an application
 
-1. Create `scenarios/<application>/README.md` (copy `scenarios/risk-solution-1/README.md`).
+1. Create `scenarios/<application>/README.md` (use `scenarios/ACL-allowance-for-credit-loss/README.md` as a
+   reference).
 2. Create `resources/<application>/` with `data/`, `sas_program/` and `content/` as needed.
 3. Add the application to `CODEOWNERS` (its `scenarios/`, `resources/` and `workload-definitions/<application>-*`
-   paths) and to the [Applications](#applications) table above.
+   paths) and to the [SAS Viya 4 Risk Applications](#sas-viya-4-risk-applications) table above.
 
-Use a lowercase, hyphenated name. It becomes the prefix of every scenario id and workload definition file of the
+Use a lowercase, hyphenated name. It becomes the prefix of every scenario ID and workload definition file of the
 application.
 
 ## Adding a scenario to an application
 
 1. Create `scenarios/<application>/<scenario>/` with a `README.md`, a `tests/` folder holding the Locust test
-   files and a `scenario-config.yaml`. The scenario id is `<application>-<scenario>`:
+   files and a `scenario-config.yaml`. The scenario ID is `<application>-<scenario>`. The examples below use a
+   hypothetical `my-app` application:
 
    ```yaml
    scenario-config:
-     id: risk-solution-1-my-scenario   # must start with the application name and match release-manifest.yaml
+     id: my-app-my-scenario           # must start with the application name and match release-manifest.yaml
      display-name: My Scenario
      runtime: locust
      entrypoints:                     # relative to the scenario directory
        - tests/my_test.py
      workload-definitions:            # relative to the package root
-       - workload-definitions/risk-solution-1-my-scenario-wrkld-def.yaml
-     required-resources: []           # relative to the package root, e.g. resources/risk-solution-1/data/x.csv
+       - workload-definitions/my-app-my-scenario-wrkld-def.yaml
+     required-resources: []           # relative to the package root, e.g. resources/my-app/data/x.csv
 
-     name: risk-solution-1-my-scenario
+     name: my-app-my-scenario
      description: What this scenario exercises
      dependencies:
        - type: common                 # framework file, relative to framework/execution/common
@@ -106,22 +90,24 @@ application.
    - The file must be named `scenario-config.yaml`, because workload definitions reference it by path.
    - Keep the `dependencies` block. It drives config map generation and is read separately from the manifest
      fields. List every module the tests import (`events`, `exception`, `auth`, ...). See
-     `scenarios/logon-smoke/scenario-config.yaml` for all dependency types.
-   - Put helpers shared by several scenarios or applications in `scenarios/common/` and declare them as
-     `plugin-common`. Their file names must not clash with framework `common` files.
+     `scenarios/ACL-allowance-for-credit-loss/scenario-config.yaml` for `common`, `plugin-common` and `resource`
+     dependencies.
+   - Put helpers shared by several applications in `scenarios/common/` and helpers shared by the scenarios of one
+     application in `scenarios/<application>/common/`. Declare both as `plugin-common` with the matching `path`.
+     Their file names must not clash with framework `common` files.
 
 2. Add `workload-definitions/<scenario-id>-wrkld-def.yaml` directly in `workload-definitions/` (no subfolders).
-   Copy `logon-smoke-wrkld-def.yaml` and add one workload per test. `scenario-config` and `path` are relative to
-   `scenarios/` and include the application folder (e.g. `risk-solution-1/my-scenario/scenario-config.yaml` and
-   `risk-solution-1/my-scenario/tests`). `task` must match the test file name exactly. Workload names must be unique
-   across the plugin, so prefix them with the scenario id. List the file in `workload-definitions/README.md`.
+   Copy `acl-allowance-for-credit-loss-wrkld-def.yaml` and add one workload per test. `scenario-config` and `path`
+   are relative to `scenarios/` and include the application folder (e.g. `my-app/my-scenario/scenario-config.yaml`
+   and `my-app/my-scenario/tests`). `task` must match the test file name exactly. Workload names must be unique
+   across the plugin, so prefix them with the scenario ID. List the file in `workload-definitions/README.md`.
 
 3. Register the scenario in `release-manifest.yaml`:
 
    ```yaml
    scenarios:
-     - id: risk-solution-1-my-scenario
-       path: scenarios/risk-solution-1/my-scenario
+     - id: my-app-my-scenario
+       path: scenarios/my-app/my-scenario
    ```
 
 4. Add any content the scenario needs (see below), update the scenario tables in this README and in the
@@ -140,7 +126,6 @@ A `type: resource` dependency resolves relative to the **scenario** directory, a
 is missing there. Content the tests expect in SAS Content goes under **SAS Content > Public >
 sas-validation-scenarios**.
 
-
 ## Validating changes
 
 Validate the package before opening a merge request:
@@ -153,8 +138,8 @@ for id in $(python3 -c "import yaml;print(' '.join(s['id'] for s in yaml.safe_lo
 done
 ```
 
-The validator checks the manifest, scenario ids, entrypoints, workload definitions and required resources. It
-also enforces the application layout: scenario ids under `scenarios/<application>/` must start with
+The validator checks the manifest, scenario IDs, entrypoints, workload definitions and required resources. It
+also enforces the application layout: scenario IDs under `scenarios/<application>/` must start with
 `<application>-`, and workload names must be unique across `workload-definitions/`. It warns about test files or
 scenario folders that exist but are not registered, application folders without a README, and subfolders in
 `workload-definitions/` (the framework ignores them).

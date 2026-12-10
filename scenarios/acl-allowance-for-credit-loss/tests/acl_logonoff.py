@@ -44,35 +44,55 @@ class logonOff(PlaywrightUser):
 
         self.logger.info(f"Starting new logon_off test for user {self.user}")
 
-        async with event(self, "01: Navigating to /SASLogon URL"):
-          try:
-            self.logger.info(f"Navigating to /SASLogon url")
-            await page.goto("/SASLogon/home")
-            await expect(page.get_by_label("SAS logo")).to_be_visible()
-            await expect(page.get_by_label("User ID:")).to_be_visible()
-          except:
-            await exception_handling("Unable to access /SASLogon url", self.user)
-            raise
-         
-        async with event(self, "01: Authentication to /SASLogon"):
-            await ldap_auth(page, self.user, self.password)
- 
-        async with event(self, "03: Adding 5sec sleep time to capture logs"):
-          self.logger.info(f"This test is very quick and finishes in less that a second.")
-          self.logger.info(f"In a multiuser setup the tests finishes before the logs get written.")
-          self.logger.info(f"Adding a sleep of 5 sec to get around this issue.")
-          time.sleep(5)
+        async with event(self, "01: Authenticating to SASLanding"):
+            logging.info(f"{self.user} is Authenticating to SASLanding")
+            try: 
+                await page.goto("/SASLanding")
+                await page.get_by_label("User ID:").click()
+                await page.get_by_label("User ID:").fill(self.user)
+                await page.get_by_label("Password:").click()
+                await page.get_by_label("Password:").fill(self.password)
+                logging.info(f"Logging in as user: {self.user}")
+                #logging.info(f"Password is as follows: {self.password}")
+                await page.get_by_role("button", name="Sign in").click()
 
-        async with event(self, "04: Logging out"):
-          try:  
-            self.logger.info(f"Starting to Logout")
-            await page.get_by_role("link", name="Sign out").click()
-            await expect(page.get_by_role("heading", name="You have signed out.")).to_be_visible()
-            self.logger.info(f"Finished Logging out")
-            self.logger.info(f"TESTS FINISHED")
-          except:
-            await exception_handling("Failed to Logout", self)
-            raise
+                assumable_dialog = page.locator("#nonModal").filter(has_text="Assumable Groups")
+                try:
+                    await assumable_dialog.wait_for(state="visible", timeout=5000)
+                    await assumable_dialog.get_by_role("button", name="No").click()
+                    logging.info(f"Assumable Groups dialog dismissed for: {self.user}")
+                    logging.info(f"No Assumable Groups dialog for: {self.user} (not an admin)")
+                except Exception: 
+                    logging.info(f"No Assumable Groups dialog for: {self.user} (not an admin)")
+                await expect(page.get_by_text("SAS® Viya®")).to_be_visible(timeout=30000)
+                await expect(page.get_by_test_id("LandingAppRootBanner-appSwitcher")).to_be_visible(timeout=30000)
+                logging.info(f"Authentication Successful for: {self.user}")
+            except Exception:
+                logging.error(f"Failed to authenticate user: {self.user}")        
+                try:
+                    await exception_handling("Failed to Authenticate", {self.user})
+                except Exception:
+                    self.logger.exception("exception_handling itself failed")
+                raise   # indented inside the except
+
+        async with event(self, "02: ACL Navigation"):
+            await page.get_by_test_id("LandingAppRootBanner-appSwitcher").click()
+            option = page.get_by_role("option", name="Allowance for Credit Loss")
+            await option.click()             
+            await expect(page.locator("iframe[title=\"SAS\"]").content_frame.get_by_test_id("Home")).to_be_visible(timeout=30000)
+            await page.locator("iframe[title=\"SAS\"]").content_frame.get_by_test_id("Home").click()
+            await expect(page.locator("iframe[title=\"SAS\"]").content_frame.get_by_text("SAS® Allowance for Credit Loss")).to_be_visible(timeout=30000)
+            await page.locator("iframe[title=\"SAS\"]").content_frame.get_by_text("SAS® Allowance for Credit Loss").click()
+
+        async with event(self, "03: ACL Logout"):
+            app = page.frame_locator("#riskcirrus_acl_iframe")
+            await app.get_by_role("button", name=re.compile(r"Application options")).click(timeout=15000)
+
+            sign_out = app.get_by_text("Sign out", exact=True)
+            await sign_out.wait_for(state="visible", timeout=10000)
+            await sign_out.click()
+
+
 
 
 

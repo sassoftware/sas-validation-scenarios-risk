@@ -1,26 +1,24 @@
 scenario-config:
   id: acl-allowance-for-credit-loss
-  display-name: 
+  display-name: Allowance for Credit Loss
   runtime: locust
   entrypoints:
     - tests/acl_logonoff.py
+    - tests/acl_e2e.py
+    - tests/acl_create_cycle.py
+    - tests/acl_dq.py
+    - tests/acl_cra.py
+    - tests/acl_attribution.py
+    - tests/acl_disclosure_report.py
+    - tests/acl_audit_signoff.py
+    - tests/acl_delete_cycle.py
   workload-definitions:
     - workload-definitions/acl-allowance-for-credit-loss-wrkld-def.yaml
   required-resources: []
 
-  name: acl-logonoff
-  description: Smoke test for the risk plugin - logs on to and off from SASLogon
+  name: acl-allowance-for-credit-loss
+  description: ACL workflow UI validation scenarios (smoke, E2E, and individual steps)
   dependencies:
-    # List of resources the needed as part of the config map generation.
-    # The type can be one of the following:
-    #   common - A common framework file (path is relative to root of framework/execution/common)
-    #   plugin-common - A common library shipped with this plugin (path is relative to the root of the plugin,
-    #     the folder holding release-manifest.yaml, e.g. scenarios/common). File names must not clash with common files.
-    #   resource - A resource file that will be copied to the NFS mount (path is relative to the scenario folder)
-    #   cli-profile - A sas-viya-cli profile template.  This is used to create a profile for the cli to use when running commands
-    #     (path is relative to the root of framework/python/templates folder).
-    #   trusted-certs - A trusted certs file to be used when running commands.  The path and file are placeholders,
-    #     name are substituted when creating the config map.
     - type: common
       path: framework/execution/common
       file: events.py
@@ -33,4 +31,39 @@ scenario-config:
     - type: plugin-common
       path: scenarios/acl-allowance-for-credit-loss/common
       file: auth.py
-    
+    - type: plugin-common
+      path: scenarios/acl-allowance-for-credit-loss/common
+      file: acl_config.py
+    - type: plugin-common
+      path: scenarios/acl-allowance-for-credit-loss/common
+      file: acl_utils.py
+    - type: plugin-common
+      path: scenarios/acl-allowance-for-credit-loss/common
+      file: base_page.py
+    - type: plugin-common
+      path: scenarios/acl-allowance-for-credit-loss/common
+      file: login_page.py
+    - type: plugin-common
+      path: scenarios/acl-allowance-for-credit-loss/common
+      file: search_page.py
+    - type: plugin-common
+      path: scenarios/acl-allowance-for-credit-loss/common
+      file: cycle_page.py
+    - type: plugin-common
+      path: scenarios/acl-allowance-for-credit-loss/common
+      file: data_quality_page.py
+    - type: plugin-common
+      path: scenarios/acl-allowance-for-credit-loss/common
+      file: cra_page.py
+    - type: plugin-common
+      path: scenarios/acl-allowance-for-credit-loss/common
+      file: report_page.py
+    - type: plugin-common
+      path: scenarios/acl-allowance-for-credit-loss/common
+      file: acl_steps.py
+    - type: resource
+      path: resources
+      file: locators.yaml
+    - type: resource
+      path: resources
+      file: acl-params.yaml

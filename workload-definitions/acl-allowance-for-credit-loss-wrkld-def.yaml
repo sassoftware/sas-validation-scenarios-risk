@@ -16,3 +16,210 @@ workload-definitions:
             spawn-rate: 3
             iterations: 1
             worker-replicas: 1
+
+    - name: acl-e2e
+      description: ACL End-to-End Cycle Workflow in a single browser session
+      custom-resource-spec:
+        namespace: testing
+        config-map-name: acl-e2e-map
+        k8s-operator: locust-k8s-operator.yaml
+        workloads:
+          - name: acl-e2e
+            scenario-config: acl-allowance-for-credit-loss/scenario-config.yaml
+            path: acl-allowance-for-credit-loss/tests
+            task: acl_e2e.py
+            csv: stats.csv
+            users: 1
+            spawn-rate: 1
+            iterations: 1
+            worker-replicas: 1
+
+    - name: acl-workflow-sequential
+      description: ACL Cycle Workflow executed sequentially across individual step workloads
+      custom-resource-spec:
+        namespace: testing
+        config-map-name: acl-workflow-sequential-map
+        k8s-operator: locust-k8s-operator.yaml
+        workloads:
+          - name: acl-seq-delete-cycle
+            scenario-config: acl-allowance-for-credit-loss/scenario-config.yaml
+            path: acl-allowance-for-credit-loss/tests
+            task: acl_delete_cycle.py
+            csv: stats.csv
+            users: 1
+            spawn-rate: 1
+            iterations: 1
+            worker-replicas: 1
+          - name: acl-seq-create-cycle
+            scenario-config: acl-allowance-for-credit-loss/scenario-config.yaml
+            path: acl-allowance-for-credit-loss/tests
+            task: acl_create_cycle.py
+            csv: stats.csv
+            users: 1
+            spawn-rate: 1
+            iterations: 1
+            worker-replicas: 1
+          - name: acl-seq-dq
+            scenario-config: acl-allowance-for-credit-loss/scenario-config.yaml
+            path: acl-allowance-for-credit-loss/tests
+            task: acl_dq.py
+            csv: stats.csv
+            users: 1
+            spawn-rate: 1
+            iterations: 1
+            worker-replicas: 1
+          - name: acl-seq-cra
+            scenario-config: acl-allowance-for-credit-loss/scenario-config.yaml
+            path: acl-allowance-for-credit-loss/tests
+            task: acl_cra.py
+            csv: stats.csv
+            users: 1
+            spawn-rate: 1
+            iterations: 1
+            worker-replicas: 1
+          - name: acl-seq-attribution
+            scenario-config: acl-allowance-for-credit-loss/scenario-config.yaml
+            path: acl-allowance-for-credit-loss/tests
+            task: acl_attribution.py
+            csv: stats.csv
+            users: 1
+            spawn-rate: 1
+            iterations: 1
+            worker-replicas: 1
+          - name: acl-seq-disclosure-report
+            scenario-config: acl-allowance-for-credit-loss/scenario-config.yaml
+            path: acl-allowance-for-credit-loss/tests
+            task: acl_disclosure_report.py
+            csv: stats.csv
+            users: 1
+            spawn-rate: 1
+            iterations: 1
+            worker-replicas: 1
+          - name: acl-seq-audit-signoff
+            scenario-config: acl-allowance-for-credit-loss/scenario-config.yaml
+            path: acl-allowance-for-credit-loss/tests
+            task: acl_audit_signoff.py
+            csv: stats.csv
+            users: 1
+            spawn-rate: 1
+            iterations: 1
+            worker-replicas: 1
+
+    - name: acl-create-cycle
+      description: ACL Create Cycle and Data Prep step
+      custom-resource-spec:
+        namespace: testing
+        config-map-name: acl-create-cycle-map
+        k8s-operator: locust-k8s-operator.yaml
+        workloads:
+          - name: acl-create-cycle
+            scenario-config: acl-allowance-for-credit-loss/scenario-config.yaml
+            path: acl-allowance-for-credit-loss/tests
+            task: acl_create_cycle.py
+            csv: stats.csv
+            users: 1
+            spawn-rate: 1
+            iterations: 1
+            worker-replicas: 1
+
+    - name: acl-dq
+      description: ACL Data Quality step
+      custom-resource-spec:
+        namespace: testing
+        config-map-name: acl-dq-map
+        k8s-operator: locust-k8s-operator.yaml
+        workloads:
+          - name: acl-dq
+            scenario-config: acl-allowance-for-credit-loss/scenario-config.yaml
+            path: acl-allowance-for-credit-loss/tests
+            task: acl_dq.py
+            csv: stats.csv
+            users: 1
+            spawn-rate: 1
+            iterations: 1
+            worker-replicas: 1
+
+    - name: acl-cra
+      description: ACL Credit Risk Analysis step
+      custom-resource-spec:
+        namespace: testing
+        config-map-name: acl-cra-map
+        k8s-operator: locust-k8s-operator.yaml
+        workloads:
+          - name: acl-cra
+            scenario-config: acl-allowance-for-credit-loss/scenario-config.yaml
+            path: acl-allowance-for-credit-loss/tests
+            task: acl_cra.py
+            csv: stats.csv
+            users: 1
+            spawn-rate: 1
+            iterations: 1
+            worker-replicas: 1
+
+    - name: acl-attribution
+      description: ACL Skip Attribution Analysis step
+      custom-resource-spec:
+        namespace: testing
+        config-map-name: acl-attribution-map
+        k8s-operator: locust-k8s-operator.yaml
+        workloads:
+          - name: acl-attribution
+            scenario-config: acl-allowance-for-credit-loss/scenario-config.yaml
+            path: acl-allowance-for-credit-loss/tests
+            task: acl_attribution.py
+            csv: stats.csv
+            users: 1
+            spawn-rate: 1
+            iterations: 1
+            worker-replicas: 1
+
+    - name: acl-disclosure-report
+      description: ACL Disclosure Reports step
+      custom-resource-spec:
+        namespace: testing
+        config-map-name: acl-disclosure-report-map
+        k8s-operator: locust-k8s-operator.yaml
+        workloads:
+          - name: acl-disclosure-report
+            scenario-config: acl-allowance-for-credit-loss/scenario-config.yaml
+            path: acl-allowance-for-credit-loss/tests
+            task: acl_disclosure_report.py
+            csv: stats.csv
+            users: 1
+            spawn-rate: 1
+            iterations: 1
+            worker-replicas: 1
+
+    - name: acl-audit-signoff
+      description: ACL Audit Sign-Off step
+      custom-resource-spec:
+        namespace: testing
+        config-map-name: acl-audit-signoff-map
+        k8s-operator: locust-k8s-operator.yaml
+        workloads:
+          - name: acl-audit-signoff
+            scenario-config: acl-allowance-for-credit-loss/scenario-config.yaml
+            path: acl-allowance-for-credit-loss/tests
+            task: acl_audit_signoff.py
+            csv: stats.csv
+            users: 1
+            spawn-rate: 1
+            iterations: 1
+            worker-replicas: 1
+
+    - name: acl-delete-cycle
+      description: ACL Delete Cycle step
+      custom-resource-spec:
+        namespace: testing
+        config-map-name: acl-delete-cycle-map
+        k8s-operator: locust-k8s-operator.yaml
+        workloads:
+          - name: acl-delete-cycle
+            scenario-config: acl-allowance-for-credit-loss/scenario-config.yaml
+            path: acl-allowance-for-credit-loss/tests
+            task: acl_delete_cycle.py
+            csv: stats.csv
+            users: 1
+            spawn-rate: 1
+            iterations: 1
+            worker-replicas: 1

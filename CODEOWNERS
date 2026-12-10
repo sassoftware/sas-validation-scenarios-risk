@@ -2,15 +2,10 @@
 # Replace the placeholder owners (@aat/...) with the real GitLab users or groups.
 # The last matching pattern wins, so application entries override the default.
 
-# Default: plugin-wide files, tools, shared libraries and the plugin smoke test
+# Default: plugin-wide files, tools and shared libraries
 *                                         @aat/validation-scenarios-maintainers
 
-# risk-solution-1
-/scenarios/risk-solution-1/               @aat/risk-solution-1-owners
-/resources/risk-solution-1/               @aat/risk-solution-1-owners
-/workload-definitions/risk-solution-1-*   @aat/risk-solution-1-owners
-
-# risk-solution-2
-/scenarios/risk-solution-2/               @aat/risk-solution-2-owners
-/resources/risk-solution-2/               @aat/risk-solution-2-owners
-/workload-definitions/risk-solution-2-*   @aat/risk-solution-2-owners
+# acl-allowance-for-credit-loss (SAS Allowance for Credit Loss)
+/scenarios/acl-allowance-for-credit-loss/ @aat/acl-owners
+/resources/acl-allowance-for-credit-loss/ @aat/acl-owners
+/workload-definitions/acl-*               @aat/acl-owners
