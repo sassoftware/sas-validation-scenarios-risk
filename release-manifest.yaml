@@ -7,5 +7,3 @@ repository: aat/sas-validation-scenarios-risk
 scenarios:
   - id: acl-allowance-for-credit-loss
     path: scenarios/acl-allowance-for-credit-loss
-  - id: icm-inventory-capital-mgt
-    path: scenarios/icm-inventory-capital-mgt
