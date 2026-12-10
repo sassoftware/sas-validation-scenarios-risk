@@ -1,9 +1,9 @@
 schema-version: "1"
 name: risk-scenarios
-version: "2026.08"
-viya-cadence: "2026.08"
+version: "2026.09"
+viya-cadence: "2026.09"
 repository: aat/sas-validation-scenarios-risk
 
 scenarios:
-  - id: logon-smoke
-    path: scenarios/logon-smoke
+  - id: acl-allowance-for-credit-loss
+    path: scenarios/acl-allowance-for-credit-loss

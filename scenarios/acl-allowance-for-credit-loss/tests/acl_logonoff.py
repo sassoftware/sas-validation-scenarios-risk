@@ -1,8 +1,6 @@
 # Copyright © 2026, SAS Institute Inc., Cary, NC, USA.  All Rights Reserved.
 # SPDX-License-Identifier: Apache-2.0
 
-from venv import logger
-
 from events import *
 from auth import *
 from exception import *
@@ -74,7 +72,7 @@ class logonOff(PlaywrightUser):
                 try:
                     await exception_handling("Failed to Authenticate", {self.user})
                 except Exception:
-                    logger.exception("exception_handling itself failed")
+                    self.logger.exception("exception_handling itself failed")
                 raise   # indented inside the except
 
         async with event(self, "02: ACL Navigation"):
