@@ -22,7 +22,6 @@ The repository root is the plugin root. Each risk application has its own folder
 
 ```
 release-manifest.yaml              # package identity + list of included scenarios
-CODEOWNERS                         # per-application ownership
 scenarios/
   common/                          # plugin-common libraries shared by every application
   <risk-application>/              # one folder per risk application
@@ -50,8 +49,7 @@ top-level folders.
 1. Create `scenarios/<application>/README.md` (use `scenarios/ACL-allowance-for-credit-loss/README.md` as a
    reference).
 2. Create `resources/<application>/` with `data/`, `sas_program/` and `content/` as needed.
-3. Add the application to `CODEOWNERS` (its `scenarios/`, `resources/` and `workload-definitions/<application>-*`
-   paths) and to the [SAS Viya 4 Risk Applications](#sas-viya-4-risk-applications) table above.
+3. Add the application to the [SAS Viya 4 Risk Applications](#sas-viya-4-risk-applications) table above.
 
 Use a lowercase, hyphenated name. It becomes the prefix of every scenario ID and workload definition file of the
 application.

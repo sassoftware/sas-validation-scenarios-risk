@@ -36,7 +36,6 @@ Development toward SAS Viya cadence **2026.09**.
 - ACL application libraries in `scenarios/acl-allowance-for-credit-loss/common/` (SASLogon authentication, page
   objects and workflow steps) and test resources in `scenarios/acl-allowance-for-credit-loss/resources/`
   (`acl-params.yaml` workflow parameters and version-specific `locators.yaml`).
-- `CODEOWNERS` with per-application ownership (placeholder owners).
 - `tools/validate_package.py` enforces the application layout. Scenario ids under `scenarios/<application>/` must
   start with `<application>-`, and workload names must be unique across `workload-definitions/`. It warns about
   application folders without a README and about subfolders or non-YAML files in `workload-definitions/`.
