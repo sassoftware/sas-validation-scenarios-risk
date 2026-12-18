@@ -3,9 +3,9 @@
 This is the **risk** package plugin for the SAS Validation scenarios. This package contains scenarios that test SAS Viya 4
 risk applications.
 
-The [sas-validation-scenarios](https://github.com/sas-validation-scenarios) execution framework consumes
+The [sas-validation-scenarios](https://github.com/sassoftware/sas-validation-scenarios) execution framework consumes
 this package as a **plugin**. It works the same way as the
-[sas-validation-scenarios-platform](https://github.com/sas-validation-scenarios-platform) plugin, for a
+[sas-validation-scenarios-platform](https://github.com/sassoftware/sas-validation-scenarios-platform) plugin, for a
 different application group.
 
 This repository holds **scenario content only**: tests, workload definitions and the resources those tests use.
@@ -42,11 +42,11 @@ top-level folders.
 
 | Application | Description | Last Validated |
 |---|---|---|
-| [ACL: Allowance for Credit Loss](scenarios/ACL-allowance-for-credit-loss/README.md) | UI validation of the ACL cycle workflow: smoke, end-to-end and individual steps | **2026.09** |
+| [ACL: Allowance for Credit Loss](scenarios/acl-allowance-for-credit-loss/README.md) | UI validation of the ACL cycle workflow: smoke, end-to-end and individual steps | **2026.09** |
 
 ## Adding an application
 
-1. Create `scenarios/<application>/README.md` (use `scenarios/ACL-allowance-for-credit-loss/README.md` as a
+1. Create `scenarios/<application>/README.md` (use `scenarios/acl-allowance-for-credit-loss/README.md` as a
    reference).
 2. Create `resources/<application>/` with `data/`, `sas_program/` and `content/` as needed.
 3. Add the application to the [SAS Viya 4 Risk Applications](#sas-viya-4-risk-applications) table above.
@@ -88,7 +88,7 @@ application.
    - The file must be named `scenario-config.yaml`, because workload definitions reference it by path.
    - Keep the `dependencies` block. It drives config map generation and is read separately from the manifest
      fields. List every module the tests import (`events`, `exception`, `auth`, ...). See
-     `scenarios/ACL-allowance-for-credit-loss/scenario-config.yaml` for `common`, `plugin-common` and `resource`
+     `scenarios/acl-allowance-for-credit-loss/scenario-config.yaml` for `common`, `plugin-common` and `resource`
      dependencies.
    - Put helpers shared by several applications in `scenarios/common/` and helpers shared by the scenarios of one
      application in `scenarios/<application>/common/`. Declare both as `plugin-common` with the matching `path`.
